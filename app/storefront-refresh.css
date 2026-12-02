@@ -62,6 +62,15 @@ h1, h2 { letter-spacing: -.055em; }
 .product-card-body { min-height: 170px; padding: 19px 18px 20px; }
 .product-card-body > a { min-height: 48px; font-size: 16px; font-weight: 750; line-height: 1.3; }
 .product-card-body > strong { color: var(--red); font-size: 32px; }
+.product-card-body > strong,
+.product-info .price,
+.cart-lines strong,
+.cart-summary p > strong,
+.cart-price,
+.cart-subtotal > b {
+  font-family: var(--type-heading);
+  font-weight: 900;
+}
 .product-actions button, .product-actions a { min-height: 44px; flex: 1; background: var(--red); }
 .product-actions .quantity-trigger { background: var(--red); }
 .carousel-stage { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 14px; }
@@ -256,9 +265,7 @@ h1, h2 { letter-spacing: -.055em; }
 }
 .product-info .price {
   color: var(--red);
-  font-family: var(--font-montserrat), Arial, sans-serif;
   font-size: clamp(45px, 4.5vw, 64px);
-  font-weight: 900;
 }
 .product-purchase-actions { margin: 26px 0 18px; display: flex; align-items: center; gap: 12px; }
 .product-info .product-purchase-actions .product-buy { margin: 0; }
@@ -342,11 +349,7 @@ h1, h2 { letter-spacing: -.055em; }
 .cart-product a { font-weight: 600; line-height: 1.35; text-decoration-color: transparent; }
 .cart-product a:hover,
 .cart-product a:focus-visible { color: var(--red); text-decoration-color: currentColor; }
-.cart-price {
-  font-family: var(--type-heading);
-  font-weight: 700;
-  white-space: nowrap;
-}
+.cart-price { white-space: nowrap; }
 .cart-totals {
   position: sticky;
   top: calc(var(--sticky-navigation-height) + 24px);
@@ -376,9 +379,7 @@ h1, h2 { letter-spacing: -.055em; }
   line-height: 1.4;
 }
 .cart-subtotal b {
-  font-family: var(--type-heading);
   font-size: 22px;
-  font-weight: 800;
   white-space: nowrap;
 }
 .cart-totals > small { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
@@ -623,7 +624,6 @@ h1, h2, h3, h4,
 .terms-consent,
 .promo-card b,
 .promo-card a,
-.product-card-body > strong,
 .blog-banner a {
   font-family: var(--font-montserrat), Arial, sans-serif;
 }
@@ -738,7 +738,6 @@ p,
 
 .product-card-body > strong {
   font-size: 34px;
-  font-weight: 900;
   line-height: 1.5;
   letter-spacing: 0;
 }
