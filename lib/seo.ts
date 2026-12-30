@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const FALLBACK_ORIGIN = "https://cvt-bearings.vercel.app";
+// SEO always names the verified public domain; checkout keeps its own configured origin.
+export const SITE_SEO_ORIGIN = "https://www.cvtbearings.co.nz";
 
 type PageMetadata = {
   title: string;
@@ -13,13 +14,7 @@ type PageMetadata = {
 };
 
 export function siteOrigin() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-
-  try {
-    return new URL(configured || FALLBACK_ORIGIN).origin;
-  } catch {
-    return FALLBACK_ORIGIN;
-  }
+  return SITE_SEO_ORIGIN;
 }
 
 export function createPageMetadata({

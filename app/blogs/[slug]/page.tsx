@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
+import { SITE_SEO_ORIGIN } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { BlogPostTemplate } from "@/components/BlogPostTemplates";
 import { SearchPanel } from "@/components/SharedSections";
@@ -7,7 +8,7 @@ import { getBlogImage, getPublishedBlogPost, getPublishedBlogPosts, toBlogListin
 import { getProducts } from "@/lib/catalog-data";
 import "../blog-templates.css";
 
-const SITE_ORIGIN = "https://www.cvtbearings.co.nz";
+const SITE_ORIGIN = SITE_SEO_ORIGIN;
 
 export const instant = false;
 

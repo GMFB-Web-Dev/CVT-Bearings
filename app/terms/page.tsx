@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { entry, getPage, section } from "@/lib/cms";
+
+export const metadata: Metadata = { alternates: { canonical: "/terms" } };
 
 export default async function TermsPage() {
   const page = await getPage("/terms");

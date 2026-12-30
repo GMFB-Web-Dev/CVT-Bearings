@@ -6,7 +6,10 @@ import { parseDimension } from "@/lib/product-search";
 import { entry, getPage, section } from "@/lib/cms";
 import { BrandMarquee, SearchPanel } from "@/components/SharedSections";
 
-export const metadata: Metadata = { title: "All Products" };
+export const metadata: Metadata = {
+  title: "All Products",
+  alternates: { canonical: "/bearings" },
+};
 export const instant = false;
 
 export default async function BearingsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

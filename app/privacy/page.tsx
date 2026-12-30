@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { entry, getPage, section } from "@/lib/cms";
+
+export const metadata: Metadata = { alternates: { canonical: "/privacy" } };
 
 export default async function PrivacyPage() {
   const page = await getPage("/privacy");

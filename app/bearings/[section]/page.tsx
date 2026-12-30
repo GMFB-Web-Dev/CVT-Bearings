@@ -10,7 +10,14 @@ import { BrandMarquee, SearchPanel } from "@/components/SharedSections";
 const titles: Record<string, string> = { "main-bearing-kits": "Main Bearing Kits", "pulley-bearings": "Pulley Bearings", "primary-pulley-bearings": "Primary Pulley Bearings" };
 export const instant = false;
 export function generateStaticParams() { return Object.keys(titles).map((section) => ({ section })); }
-export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> { const { section } = await params; return { title: titles[section] || "Bearings" }; }
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
+  const { section } = await params;
+  if (!Object.hasOwn(titles, section)) return { title: "Bearings" };
+  return {
+    title: titles[section],
+    alternates: { canonical: `/bearings/${encodeURIComponent(section)}` },
+  };
+}
 
 export default async function BearingSection({ params, searchParams }: { params: Promise<{ section: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { section } = await params; const query = await searchParams; if (!titles[section]) notFound();

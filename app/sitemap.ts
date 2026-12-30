@@ -3,21 +3,11 @@ import { getBlogImage, getPublishedBlogPosts } from "@/lib/blog-posts";
 import { productImage } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalog-data";
 import { getPages, type CmsPage } from "@/lib/cms";
+import { siteOrigin } from "@/lib/seo";
 
-const FALLBACK_ORIGIN = "https://www.cvtbearings.co.nz";
 const PRIVATE_PATHS = new Set(["/account", "/cart", "/checkout/success", "/login", "/login-sign-up"]);
 const REDIRECT_PATHS = new Set(["/home", "/about", "/help", "/orders-payments", "/shipping-returns"]);
 const CORE_PATHS = ["/", "/about-us", "/bearings", "/blogs", "/contact", "/general-info", "/orders-and-payments", "/shipping-and-returns", "/privacy", "/terms", "/cookies"];
-
-function siteOrigin() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  try {
-    const url = new URL(configured || FALLBACK_ORIGIN);
-    return url.origin;
-  } catch {
-    return FALLBACK_ORIGIN;
-  }
-}
 
 function indexablePath(path: string) {
   return path.startsWith("/")
